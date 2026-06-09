@@ -1,6 +1,6 @@
 package br.com.salaobeleza.salaobeleza.infra.presentation;
 
-import java.util.Set;
+import java.util.List;
 
 import br.com.salaobeleza.salaobeleza.infra.database.business.BusinessJpaEntity;
 import br.com.salaobeleza.salaobeleza.infra.database.common.AddressJpa;
@@ -27,7 +27,7 @@ class CustomReportResourceTest extends AbstractTest {
 
   @BeforeEach
   void setUp() {
-    customReport = CustomReportJpa.builder().name("Clientes").columns(Set.of("nome", "email"))
+    customReport = CustomReportJpa.builder().name("Clientes").columns(List.of("nome", "email"))
         .query("SELECT name, email FROM customer").build();
     save(customReport);
 

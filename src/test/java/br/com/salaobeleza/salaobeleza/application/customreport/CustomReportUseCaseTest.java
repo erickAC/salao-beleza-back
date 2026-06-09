@@ -4,7 +4,6 @@ import br.com.salaobeleza.salaobeleza.domain.customreports.CustomReport;
 import br.com.salaobeleza.salaobeleza.domain.customreports.CustomReportRepository;
 import br.com.salaobeleza.salaobeleza.domain.exception.ValidationException;
 import br.com.salaobeleza.salaobeleza.utils.AbstractTest;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -94,7 +93,7 @@ class CustomReportUseCaseTest extends AbstractTest {
 
     assertThat(result).satisfies(report -> {
       assertThat(report.getName()).isEqualTo("Relatório de clientes com celular");
-      assertThat(report.getColumns()).contains("name", "email", "celular");
+      assertThat(report.getColumns()).containsExactly("name", "email", "celular");
     });
   }
 }

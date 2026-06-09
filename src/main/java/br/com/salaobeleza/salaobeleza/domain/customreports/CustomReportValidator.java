@@ -35,7 +35,7 @@ public class CustomReportValidator implements Validator<CustomReport> {
     }
   }
 
-  private void validateColumns(Set<String> columns) {
+  private void validateColumns(List<String> columns) {
     int totalColumns = columns.size();
     Checker.positive(totalColumns, ValidationException.messsage("A consulta deve retornar pelo menos uma coluna"));
   }

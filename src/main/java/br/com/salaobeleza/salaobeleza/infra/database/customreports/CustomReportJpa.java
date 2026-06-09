@@ -1,6 +1,6 @@
 package br.com.salaobeleza.salaobeleza.infra.database.customreports;
 
-import java.util.Set;
+import java.util.List;
 
 import br.com.salaobeleza.salaobeleza.infra.database.common.DomainEntityJpa;
 import jakarta.persistence.Column;
@@ -26,7 +26,7 @@ public class CustomReportJpa extends DomainEntityJpa {
   private String name;
   @JdbcTypeCode(SqlTypes.JSON)
   @Column(name = "columns", columnDefinition = "jsonb")
-  private Set<String> columns;
+  private List<String> columns;
   private String query;
 
 }

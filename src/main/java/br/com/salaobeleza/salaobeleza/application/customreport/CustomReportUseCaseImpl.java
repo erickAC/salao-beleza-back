@@ -1,6 +1,6 @@
 package br.com.salaobeleza.salaobeleza.application.customreport;
 
-import java.util.Set;
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -11,8 +11,7 @@ import br.com.salaobeleza.salaobeleza.domain.customreports.CustomReportValidator
 import br.com.salaobeleza.salaobeleza.domain.exception.ValidationException;
 import br.com.salaobeleza.salaobeleza.shared.Checker;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.collections4.SetUtils;
-import org.jspecify.annotations.NonNull;
+import org.apache.commons.collections4.ListUtils;
 
 @RequiredArgsConstructor
 public class CustomReportUseCaseImpl implements CustomReportUseCase {
@@ -36,9 +35,8 @@ public class CustomReportUseCaseImpl implements CustomReportUseCase {
   }
 
   private CustomReport buildCustomReport(CustomReportCreateCommand command) {
-    Set<String> columns = resolveColumns(command.getColumns());
-    CustomReport customReport = new CustomReport(command.getName(), columns, command.getQuery());
-    return customReport;
+    List<String> columns = resolveColumns(command.getColumns());
+    return new CustomReport(command.getName(), columns, command.getQuery());
   }
 
   private void validate(CustomReport customReport) {
@@ -50,10 +48,10 @@ public class CustomReportUseCaseImpl implements CustomReportUseCase {
     customReportRepository.delete(id);
   }
 
-  private Set<String> resolveColumns(String columns) {
+  private List<String> resolveColumns(String columns) {
     columns = Checker.sanitizeString(columns, ValidationException.messsage("Deve contem pelo menos uma coluna"));
     String[] columnsArray = columns.split(";");
-    Set<String> columnsSet = Stream.of(columnsArray).collect(Collectors.toSet());
-    return SetUtils.emptyIfNull(columnsSet);
+    List<String> columnsList = Stream.of(columnsArray).collect(Collectors.toList());
+    return ListUtils.emptyIfNull(columnsList);
   }
 }

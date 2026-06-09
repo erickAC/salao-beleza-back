@@ -1,6 +1,6 @@
 package br.com.salaobeleza.salaobeleza.domain.customreports;
 
-import java.util.Set;
+import java.util.List;
 
 import br.com.salaobeleza.salaobeleza.domain.DomainEntity;
 import lombok.AllArgsConstructor;
@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 public class CustomReport extends DomainEntity {
 
   private String name;
-  private Set<String> columns;
+  private List<String> columns;
   private String query;
 
 }
