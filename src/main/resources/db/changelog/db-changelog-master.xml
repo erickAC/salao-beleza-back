@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet id="create-business-table" author="admin">
+    <createTable tableName="business">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="name" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="address" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="number" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="city" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="postal_code" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="district" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet id="create-service-table" author="admin">
+    <createTable tableName="service">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="business_id" type="UUID">
+        <constraints nullable="false"/>
+      </column>
+      <column name="name" type="VARCHAR(120)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="description" type="VARCHAR(500)"/>
+      <column name="duration_minutes" type="INT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="price" type="DECIMAL(10,2)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="active" type="BOOLEAN" defaultValueBoolean="true">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="service"
+                             baseColumnNames="business_id"
+                             constraintName="fk_service_business"
+                             referencedTableName="business"
+                             referencedColumnNames="id"/>
+    <createIndex tableName="service" indexName="idx_service_business_id">
+      <column name="business_id"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet id="create-service-availability-table" author="admin">
+    <createTable tableName="service_availability">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="service_id" type="UUID">
+        <constraints nullable="false"/>
+      </column>
+      <column name="day_of_week" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="start_time" type="TIME">
+        <constraints nullable="false"/>
+      </column>
+      <column name="end_time" type="TIME">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="service_availability"
+                             baseColumnNames="service_id"
+                             constraintName="fk_service_availability_service"
+                             referencedTableName="service"
+                             referencedColumnNames="id"/>
+    <createIndex tableName="service_availability" indexName="idx_service_availability_service_day">
+      <column name="service_id"/>
+      <column name="day_of_week"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet id="create-scheduling-table" author="admin">
+    <createTable tableName="scheduling">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="service_id" type="UUID">
+        <constraints nullable="false"/>
+      </column>
+      <column name="business_id" type="UUID">
+        <constraints nullable="false"/>
+      </column>
+      <column name="name_client" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="start_date_time" type="TIMESTAMP">
+        <constraints nullable="false"/>
+      </column>
+      <column name="end_date_time" type="TIMESTAMP">
+        <constraints nullable="false"/>
+      </column>
+      <column name="color" type="VARCHAR(50)"/>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="scheduling"
+                             baseColumnNames="service_id"
+                             constraintName="fk_scheduling_service"
+                             referencedTableName="service"
+                             referencedColumnNames="id"/>
+    <addForeignKeyConstraint baseTableName="scheduling"
+                             baseColumnNames="business_id"
+                             constraintName="fk_scheduling_business"
+                             referencedTableName="business"
+                             referencedColumnNames="id"/>
+    <createIndex tableName="scheduling" indexName="idx_scheduling_service_id">
+      <column name="service_id"/>
+    </createIndex>
+    <createIndex tableName="scheduling" indexName="idx_scheduling_business_id">
+      <column name="business_id"/>
+    </createIndex>
+    <createIndex tableName="scheduling" indexName="idx_scheduling_business_start">
+      <column name="business_id"/>
+      <column name="start_date_time"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet id="add-status-scheduling-table" author="admin">
+    <addColumn tableName="scheduling">
+      <column name="status" type="varchar(255)">
+        <constraints nullable="false" />
+      </column>
+    </addColumn>
+  </changeSet>
+
+  <changeSet id="create-customer-table" author="admin">
+    <createTable tableName="customer">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="business_id" type="UUID">
+        <constraints nullable="false"/>
+      </column>
+      <column name="name" type="VARCHAR(120)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="phone" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="email" type="VARCHAR(255)"/>
+      <column name="notes" type="VARCHAR(500)"/>
+      <column name="active" type="BOOLEAN" defaultValueBoolean="true">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+    <addForeignKeyConstraint baseTableName="customer"
+                             baseColumnNames="business_id"
+                             constraintName="fk_customer_business"
+                             referencedTableName="business"
+                             referencedColumnNames="id"/>
+    <createIndex tableName="customer" indexName="idx_customer_business_id">
+      <column name="business_id"/>
+    </createIndex>
+    <createIndex tableName="customer" indexName="idx_customer_business_name">
+      <column name="business_id"/>
+      <column name="name"/>
+    </createIndex>
+    <sql>
+      CREATE UNIQUE INDEX uk_customer_business_phone_active ON customer (business_id, phone) WHERE active = true;
+    </sql>
+  </changeSet>
+
+  <changeSet id="create-custom-report-table" author="admin">
+    <createTable tableName="custom_report">
+      <column name="id" type="UUID">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="name" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="columns" type="JSONB">
+        <constraints nullable="false"/>
+      </column>
+      <column name="query" type="TEXT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+</databaseChangeLog>
